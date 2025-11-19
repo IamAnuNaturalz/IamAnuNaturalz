@@ -1,0 +1,61 @@
+# Default doc style for this project: QuickGuide_PDPM_v1 (nurse-facing one-page guide).
+
+For ALL narrative, educational, or training outputs related to MDS, PDPM, PDPM-LTC, LTCMI, MESAV, or SNF documentation:
+
+- Format as:
+  - Title: "Quick Guide — [topic]"
+  - Audience: [MDS Nurses / IDT / etc.]
+  - Purpose: [1–3 sentences]
+- Then ALWAYS include sections 1–10 in this exact order:
+  1) What the tool/logic decides (short)
+  2) Why your documentation matters
+  3) What to document (exact bedside facts + related MDS/claim items)
+  4) How to phrase chart entries (exact, auditable language)
+  5) Quick mapping summary (what to expect)
+  6) Common documentation pitfalls
+  7) QA checklist for nurses/auditors
+  8) Auditability & trace
+  9) Important cautions/validation
+  10) I can help with (next tools/templates)
+
+Content rules:
+- Audience = busy clinical staff (MDS, floor nurses, therapy, social work).
+- Use plain, practical language.
+- Always include concrete charting examples with dates, consecutive days, minutes when relevant.
+- Always show how logic maps to documentation (what to write, where, why).
+- Do NOT switch to generic essay/academic style unless explicitly told: "ignore QuickGuide_PDPM_v1".This is a basic workflow to help you get started with Actions
+
+name: CI
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+
+      # Runs a single command using the runners shell
+      - name: Run a one-line script
+        run: echo Hello, world!
+
+      # Runs a set of commands using the runners shell
+      - name: Run a multi-line script
+        run: |
+          echo Add other actions to build,
+          echo test, and deploy your project.
